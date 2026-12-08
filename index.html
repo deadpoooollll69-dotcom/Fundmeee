@@ -449,6 +449,8 @@ input,select,textarea{border-radius:9px}
 
 
 @media (pointer:coarse){.pw-hide{top:calc(10px + env(safe-area-inset-top,0px))!important;bottom:auto!important;right:10px!important;min-height:32px!important;padding:5px 12px!important;font-size:12.5px!important;opacity:.92}}
+
+body.pw-chat .pw-hide{display:none!important}
 </style>
 
 <div class="wrap">
@@ -1366,7 +1368,7 @@ function doPledge(){
  function dots(el){el.innerHTML='<span class="pc-dots" aria-label="Fund Me is typing"><i></i><i></i><i></i></span>'}
  function buildChips(){chips.innerHTML="";CHIPS.forEach(function(q){var b=document.createElement("button");b.type="button";b.className="pc-chip";b.textContent=q;b.onclick=function(){ask(q)};chips.appendChild(b)})}
  function greet(){log.innerHTML="";hist=[];stick=true;addMsg(GREET,"bot");jump.hidden=true}
- function open(){var _a=document.getElementById("pw-ask");if(_a)_a.hidden=true;
+ function open(){document.body.classList.add("pw-chat");var _a=document.getElementById("pw-ask");if(_a)_a.hidden=true;
   if(chat)return;chat=true;if(coarse)savedPos={x:X,y:Y};stop();setMode("idle");
   var g=gen;bub.hidden=false;if(kb)kb.setAttribute("aria-expanded","true");
   if(!greeted){greeted=true;document.getElementById("pc-av").src=srcImg.src;greet();buildChips()}
@@ -1374,7 +1376,7 @@ function doPledge(){
   if(ready&&Y<gy()-4){moveTo(X,gy(),160,g).then(place)}
   (function f(){if(!chat)return;place();requestAnimationFrame(f)})();
   setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},80)}
- function close(){var _a=document.getElementById("pw-ask");if(_a)_a.hidden=false;if(ctl){try{ctl.abort()}catch(e){}}chat=false;bub.hidden=true;if(kb)kb.setAttribute("aria-expanded","false");setMode("idle");if(coarse&&savedPos&&ready){put(clamp(savedPos.x,minX(),maxX()),clamp(savedPos.y,minY(),gy()))}setTimeout(roam,1200)}
+ function close(){document.body.classList.remove("pw-chat");var _a=document.getElementById("pw-ask");if(_a)_a.hidden=false;if(ctl){try{ctl.abort()}catch(e){}}chat=false;bub.hidden=true;if(kb)kb.setAttribute("aria-expanded","false");setMode("idle");if(coarse&&savedPos&&ready){put(clamp(savedPos.x,minX(),maxX()),clamp(savedPos.y,minY(),gy()))}setTimeout(roam,1200)}
  function facts(){
   var list=S.startups.slice(0,30).map(function(s){var st=stats(s.id);return "- "+s.name+" ("+s.city+", "+s.category+", "+s.stage+"): "+s.tagline+". Seeking "+inr(s.goal)+" for "+s.equity+"% equity, minimum pledge "+inr(s.minTicket||0)+", pledged so far "+inr(st.raised)}).join("\n");
   return "You are Fund Me, the friendly penguin mascot of the website FundMe, where founders list their startup and investors browse and pledge interest. You speak in the first person, warm and brief.\n"+
